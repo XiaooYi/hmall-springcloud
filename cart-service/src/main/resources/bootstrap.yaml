@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: cart-service
+  profiles:
+    active: dev
+  cloud:
+    nacos:
+      server-addr: 47.93.246.245 #nacos地址
+      config:
+        file-extension: yaml # 文件后缀名
+        shared-configs: # 共享配置
+          - dataId: shared-jdbc.yaml # 共享jdbc、mybatis-plus配置
+          - dataId: shared-log.yaml # 共享日志配置
+          - dataId: shared-swagger.yaml # 共享swagger配置
+# bootstrap.yaml只能拉去application.yaml的配置不能拉去application-local.yaml的配置.
+#  不能越级调用，如果要占位符${hm.host},则一定要在application.yaml定义“hm.host”
